@@ -1,0 +1,20 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "built-server-demo",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["--enable-source-maps", "apps/server/dist/index.js"],
+      "env": {
+        "NODE_ENV": "development",
+        "SERVE_WEB": "true",
+        "PORT": "3201",
+        "HOST": "127.0.0.1",
+        "WEB_ORIGIN": "http://localhost:3201",
+        "DATABASE_URL": "pglite:memory",
+        "JNP_ROUND_MS": "15000"
+      },
+      "port": 3201
+    }
+  ]
+}
