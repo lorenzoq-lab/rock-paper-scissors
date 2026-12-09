@@ -18,20 +18,20 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_USER: jnp
-          POSTGRES_PASSWORD: jnp_ci_password
-          POSTGRES_DB: jnp
+          POSTGRES_USER: rps
+          POSTGRES_PASSWORD: rps_ci_password
+          POSTGRES_DB: rps
         ports: ['5432:5432']
         options: >-
-          --health-cmd "pg_isready -U jnp -d jnp"
+          --health-cmd "pg_isready -U rps -d rps"
           --health-interval 2s
           --health-timeout 3s
           --health-retries 20
 
     env:
-      DATABASE_URL: postgres://jnp:jnp_ci_password@localhost:5432/jnp
+      DATABASE_URL: postgres://rps:rps_ci_password@localhost:5432/rps
       # Server tests run against real Postgres here (row locks → real concurrency tests).
-      TEST_DATABASE_URL: postgres://jnp:jnp_ci_password@localhost:5432/jnp
+      TEST_DATABASE_URL: postgres://rps:rps_ci_password@localhost:5432/rps
 
     steps:
       - uses: actions/checkout@v4
@@ -91,15 +91,15 @@ jobs:
           SHUTDOWN_GRACE_MS: '60000'
           LOG_LEVEL: info
         run: |
-          pnpm --filter @jnp/server migrate:prod
+          pnpm --filter @rps/server migrate:prod
           node apps/server/dist/index.js > server.log 2>&1 &
           SERVER_PID=$!
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:3400/api/ready && break; sleep 1; done
-          curl -sf http://127.0.0.1:3400/ | grep -q '<title>Jack and Poy</title>'
-          curl -sf http://127.0.0.1:3400/lobby/abcd2345 | grep -q '<title>Jack and Poy</title>'
+          curl -sf http://127.0.0.1:3400/ | grep -q '<title>Rock Paper Scissors</title>'
+          curl -sf http://127.0.0.1:3400/lobby/abcd2345 | grep -q '<title>Rock Paper Scissors</title>'
           curl -sI http://127.0.0.1:3400/ | grep -qi 'content-security-policy'
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3400/api/metrics)" = "401"
-          pnpm --filter @jnp/server loadtest -- --base http://127.0.0.1:3400 --origin http://localhost:3400 \
+          pnpm --filter @rps/server loadtest -- --base http://127.0.0.1:3400 --origin http://localhost:3400 \
             --players 100 --think-max 800 --metrics-token "$METRICS_TOKEN"
           kill -TERM "$SERVER_PID"
           wait "$SERVER_PID"
@@ -117,12 +117,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build the production image
-        run: docker build -t jackandpoy:ci .
+        run: docker build -t rockpaperscissors:ci .
       - name: Image starts and serves the app (PGlite, dev mode — no DB needed)
         run: |
-          docker run -d --name jnp -p 3000:3000 -e NODE_ENV=development -e DATABASE_URL=pglite:memory \
-            -e SERVE_WEB=true -e WEB_ORIGIN=http://localhost:3000 jackandpoy:ci
+          docker run -d --name rps -p 3000:3000 -e NODE_ENV=development -e DATABASE_URL=pglite:memory \
+            -e SERVE_WEB=true -e WEB_ORIGIN=http://localhost:3000 rockpaperscissors:ci
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:3000/api/ready && break; sleep 1; done
-          curl -sf http://127.0.0.1:3000/ | grep -q '<title>Jack and Poy</title>'
-          docker stop -t 30 jnp
-          docker logs jnp | tail -5
+          curl -sf http://127.0.0.1:3000/ | grep -q '<title>Rock Paper Scissors</title>'
+          docker stop -t 30 rps
+          docker logs rps | tail -5

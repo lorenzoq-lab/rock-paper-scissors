@@ -19,7 +19,7 @@ import {
   type ServerMessage,
   type ServerMessageOf,
   type ServerMessageType,
-} from '@jnp/shared';
+} from '@rps/shared';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import WebSocket from 'ws';
 import { createDb } from './db/client';
@@ -61,9 +61,9 @@ async function startServer() {
       WEB_ORIGIN,
       LOG_LEVEL: 'warn',
       AUTH_RATE_LIMIT_PER_MIN: '1000',
-      JNP_ROUND_MS: '5000',
-      JNP_INTRO_MS: '0',
-      JNP_REVEAL_MS: '0',
+      RPS_ROUND_MS: '5000',
+      RPS_INTRO_MS: '0',
+      RPS_REVEAL_MS: '0',
     },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
@@ -101,7 +101,7 @@ async function signup(name: string) {
     body: JSON.stringify({ username, password: `pw-${username}`, avatar: 'circle' }),
   });
   expect(res.status).toBe(201);
-  const token = /jnp_session=([^;]+)/.exec(res.headers.get('set-cookie') ?? '')![1]!;
+  const token = /rps_session=([^;]+)/.exec(res.headers.get('set-cookie') ?? '')![1]!;
   return { username, token };
 }
 
@@ -163,7 +163,7 @@ beforeAll(async () => {
     await h.close();
     databaseUrl = process.env.TEST_DATABASE_URL!;
   } else {
-    dbDir = mkdtempSync(join(tmpdir(), 'jnp-chaos-'));
+    dbDir = mkdtempSync(join(tmpdir(), 'rps-chaos-'));
     databaseUrl = `pglite:${dbDir}`;
   }
 });

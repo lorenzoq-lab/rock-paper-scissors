@@ -1,4 +1,4 @@
-import { ApiError } from '@jnp/client-core';
+import { ApiError } from '@rps/client-core';
 import { useEffect, useState } from 'react';
 import { api, realtime } from '../client';
 import { useStore } from '../hooks/useStore';

@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1
 # Single image: the API server also serves the built web app (one origin).
-#   docker build -t jackandpoy .
-#   docker run --rm jackandpoy node dist/migrate.js     # once per deploy (needs DATABASE_URL)
-#   docker run -p 3000:3000 --env-file .env.production jackandpoy
+#   docker build -t rockpaperscissors .
+#   docker run --rm rockpaperscissors node dist/migrate.js     # once per deploy (needs DATABASE_URL)
+#   docker run -p 3000:3000 --env-file .env.production rockpaperscissors
 
 ARG NODE_VERSION=26
 ARG PNPM_VERSION=12.26.0
@@ -23,11 +23,11 @@ COPY packages/client-core/package.json packages/client-core/
 RUN pnpm install --frozen-lockfile
 
 COPY . .
-RUN pnpm --filter @jnp/web build && pnpm --filter @jnp/server build
+RUN pnpm --filter @rps/web build && pnpm --filter @rps/server build
 
 # Production-only dependencies for the server (native argon2 for musl, pg, fastify, …).
 RUN rm -rf node_modules apps/*/node_modules packages/*/node_modules \
- && pnpm install --frozen-lockfile --prod --filter @jnp/server...
+ && pnpm install --frozen-lockfile --prod --filter @rps/server...
 
 # ── runtime ──────────────────────────────────────────────────────────────
 FROM node:${NODE_VERSION}-alpine

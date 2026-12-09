@@ -2,7 +2,7 @@
  * WebSocket connection: typed send/receive, automatic reconnect with jittered backoff,
  * ping/pong clock sync. No UI, no game logic — stores subscribe to `onMessage`.
  */
-import { parseServerMessage, type ClientMessage, type ServerMessage } from '@jnp/shared';
+import { parseServerMessage, type ClientMessage, type ServerMessage } from '@rps/shared';
 import { createClockSync, type ClockSync } from './clock';
 import { createStore, type Store } from './store';
 

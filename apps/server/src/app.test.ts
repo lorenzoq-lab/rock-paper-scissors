@@ -1,4 +1,4 @@
-import { API, SESSION_COOKIE, SIGNUP_BONUS_CENTS } from '@jnp/shared';
+import { API, SESSION_COOKIE, SIGNUP_BONUS_CENTS } from '@rps/shared';
 import type { FastifyInstance } from 'fastify';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildApp } from './app';

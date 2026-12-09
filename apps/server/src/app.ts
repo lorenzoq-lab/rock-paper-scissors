@@ -1,7 +1,7 @@
 import cookie from '@fastify/cookie';
 import rateLimit from '@fastify/rate-limit';
-import type { MatchConfig } from '@jnp/game-core';
-import { API, QUEUE_POOLS_CENTS } from '@jnp/shared';
+import type { MatchConfig } from '@rps/game-core';
+import { API, QUEUE_POOLS_CENTS } from '@rps/shared';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { SessionService } from './auth/sessions';
 import type { Config } from './config';
@@ -47,7 +47,7 @@ export function createServices(
 ) {
   const alerts = logAlerts(log.child({ svc: 'alerts' }));
 
-  const moneyTxns = metrics.counter('jnp_money_txns_total', 'Committed ledger transactions');
+  const moneyTxns = metrics.counter('rps_money_txns_total', 'Committed ledger transactions');
   // Structured audit log: one line per committed money txn (filter on channel=money_audit).
   const auditLog = log.child({ channel: 'money_audit' });
   const wallet = new WalletService(db, {
@@ -58,14 +58,14 @@ export function createServices(
   });
   const sessions = new SessionService(db, config.sessionTtlMs);
 
-  const started = metrics.counter('jnp_matches_started_total', 'Matches started');
-  const settled = metrics.counter('jnp_matches_settled_total', 'Matches settled');
+  const started = metrics.counter('rps_matches_started_total', 'Matches started');
+  const settled = metrics.counter('rps_matches_settled_total', 'Matches settled');
   const roundResolve = metrics.histogram(
-    'jnp_round_resolve_ms',
+    'rps_round_resolve_ms',
     'Deciding pick/timeout → round result sent, incl. DB write (ms)',
   );
   const settle = metrics.histogram(
-    'jnp_settle_ms',
+    'rps_settle_ms',
     'Match end → money settled + players told (ms)',
   );
   const matches = new MatchService(db, wallet, outbox, {
@@ -95,13 +95,13 @@ export function createServices(
     log: log.child({ svc: 'challenge' }),
   });
 
-  metrics.gauge('jnp_matches_active', 'Matches in progress', () => matches.activeCount);
-  metrics.gauge('jnp_queue_players', 'Players waiting per pool', () => ({
+  metrics.gauge('rps_matches_active', 'Matches in progress', () => matches.activeCount);
+  metrics.gauge('rps_queue_players', 'Players waiting per pool', () => ({
     label: 'pool',
     values: Object.fromEntries(QUEUE_POOLS_CENTS.map((p) => [p, matchmaking.counts()[p] ?? 0])),
   }));
-  metrics.gauge('jnp_lobbies_open', 'Open lobbies', () => lobbies.stats().open);
-  metrics.gauge('jnp_lobby_players', 'Players in lobbies', () => lobbies.stats().players);
+  metrics.gauge('rps_lobbies_open', 'Open lobbies', () => lobbies.stats().open);
+  metrics.gauge('rps_lobby_players', 'Players in lobbies', () => lobbies.stats().players);
 
   return {
     alerts,
@@ -163,8 +163,8 @@ export async function buildApp(config: Config, deps: AppDeps): Promise<FastifyIn
   app.decorate('metrics', metrics);
   app.decorate('readiness', readiness);
 
-  metrics.gauge('jnp_ws_connections', 'Open WebSocket connections', () => gateway.connectedCount);
-  const wsMessages = metrics.counter('jnp_ws_messages_total', 'Client messages handled');
+  metrics.gauge('rps_ws_connections', 'Open WebSocket connections', () => gateway.connectedCount);
+  const wsMessages = metrics.counter('rps_ws_messages_total', 'Client messages handled');
   const hooks = createRealtimeHooks(services);
   gateway.attach(app.server, {
     ...hooks,

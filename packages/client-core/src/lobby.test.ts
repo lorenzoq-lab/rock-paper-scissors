@@ -1,4 +1,4 @@
-import type { MeResponse, ServerMessage } from '@jnp/shared';
+import type { MeResponse, ServerMessage } from '@rps/shared';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Api } from './api';
 import { initialChallengeState, reduceChallenges } from './challenges';

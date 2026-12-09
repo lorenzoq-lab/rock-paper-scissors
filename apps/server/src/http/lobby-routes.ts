@@ -1,4 +1,4 @@
-import { API, createLobbyRequestSchema, lobbySlugSchema } from '@jnp/shared';
+import { API, createLobbyRequestSchema, lobbySlugSchema } from '@rps/shared';
 import type { FastifyInstance } from 'fastify';
 import type { LobbyService } from '../services/lobby';
 import { AppError, parseInput } from './errors';

@@ -1,5 +1,5 @@
 {
-  "name": "jackandpoy",
+  "name": "rockpaperscissors",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@12.26.0",
@@ -7,7 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "pnpm --parallel --filter @jnp/server --filter @jnp/web dev",
+    "dev": "pnpm --parallel --filter @rps/server --filter @rps/web dev",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck && tsc -p e2e/tsconfig.json",
     "lint": "eslint .",
@@ -17,8 +17,8 @@
     "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
     "db:up": "docker compose up -d postgres",
     "db:down": "docker compose down",
-    "db:generate": "pnpm --filter @jnp/server db:generate",
-    "db:migrate": "pnpm --filter @jnp/server db:migrate",
+    "db:generate": "pnpm --filter @rps/server db:generate",
+    "db:migrate": "pnpm --filter @rps/server db:migrate",
     "e2e": "playwright test"
   },
   "devDependencies": {

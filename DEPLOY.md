@@ -1,4 +1,4 @@
-# Deploying Jack and Poy
+# Deploying Rock Paper Scissors
 
 One container: the Node server serves the API, the WebSocket (`/ws`) **and** the built web app
 from the same origin. You need **one Node instance + one PostgreSQL 15+ database** (Supabase in our case).
@@ -116,21 +116,21 @@ request timeout 3600 s), or a small VM with Docker + Caddy all fit.
 | `AUTH_RATE_LIMIT_PER_MIN` | no | `10` per IP for signup/login |
 | `LOG_LEVEL` | no | `info` |
 
-Never set `JNP_ROUND_MS` / `JNP_INTRO_MS` / `JNP_REVEAL_MS` in production (they're ignored there anyway).
+Never set `RPS_ROUND_MS` / `RPS_INTRO_MS` / `RPS_REVEAL_MS` in production (they're ignored there anyway).
 
 ## 3. Build and release
 
 ```sh
-docker build -t jackandpoy .
+docker build -t rockpaperscissors .
 
 # Every release, BEFORE starting the new version:
-docker run --rm -e DATABASE_URL=... jackandpoy node dist/migrate.js
+docker run --rm -e DATABASE_URL=... rockpaperscissors node dist/migrate.js
 
-docker run -d -p 3000:3000 --env-file .env.production jackandpoy
+docker run -d -p 3000:3000 --env-file .env.production rockpaperscissors
 ```
 
 Without Docker: `pnpm install && pnpm build`, then on the server
-`pnpm --filter @jnp/server migrate:prod` and `pnpm --filter @jnp/server start:prod`.
+`pnpm --filter @rps/server migrate:prod` and `pnpm --filter @rps/server start:prod`.
 
 ## 4. Health checks
 
@@ -155,13 +155,13 @@ Scrape `GET /api/metrics` with `Authorization: Bearer $METRICS_TOKEN` (Prometheu
 |---|---|
 | Money stuck or books unbalanced | log lines with `"alert":"settlement_failed"` or `"alert":"ledger_invariant_violation"` |
 | Server overloaded | `nodejs_eventloop_delay_p99_ms` > 100 |
-| Slow rounds | `jnp_round_resolve_ms` p95 > 50 |
+| Slow rounds | `rps_round_resolve_ms` p95 > 50 |
 
 Money audit trail: log lines with `"channel":"money_audit"` (one per committed ledger txn).
 
 ## 7. Load test against a deployment
 
 ```sh
-pnpm --filter @jnp/server loadtest -- --base https://play.example.com --players 200 --metrics-token $METRICS_TOKEN
+pnpm --filter @rps/server loadtest -- --base https://play.example.com --players 200 --metrics-token $METRICS_TOKEN
 ```
 (Raise `AUTH_RATE_LIMIT_PER_MIN` temporarily: all bots sign up from one IP. Remove the bot accounts afterwards.)

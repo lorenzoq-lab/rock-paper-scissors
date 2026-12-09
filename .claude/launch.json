@@ -12,7 +12,7 @@
         "HOST": "127.0.0.1",
         "WEB_ORIGIN": "http://localhost:3201",
         "DATABASE_URL": "pglite:memory",
-        "JNP_ROUND_MS": "15000"
+        "RPS_ROUND_MS": "15000"
       },
       "port": 3201
     }

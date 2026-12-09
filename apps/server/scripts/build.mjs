@@ -1,11 +1,11 @@
 // Production bundle: dist/index.js (server) and dist/migrate.js (migrations).
-// Workspace packages (@jnp/*) ship TypeScript source, so they are bundled in; every other
+// Workspace packages (@rps/*) ship TypeScript source, so they are bundled in; every other
 // dependency stays external and is installed with `pnpm install --prod` (native argon2, etc.).
 import { readFileSync, rmSync } from 'node:fs';
 import { build } from 'esbuild';
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
-const external = Object.keys(pkg.dependencies ?? {}).filter((d) => !d.startsWith('@jnp/'));
+const external = Object.keys(pkg.dependencies ?? {}).filter((d) => !d.startsWith('@rps/'));
 
 rmSync(new URL('../dist', import.meta.url), { recursive: true, force: true });
 await build({

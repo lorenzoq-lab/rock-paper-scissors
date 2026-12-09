@@ -1,4 +1,4 @@
-import type { Card } from '@jnp/shared';
+import type { Card } from '@rps/shared';
 
 const BEATS: Readonly<Record<Card, Card>> = {
   rock: 'scissors',

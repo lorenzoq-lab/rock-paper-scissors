@@ -1,5 +1,5 @@
 {
-  "name": "@jnp/game-core",
+  "name": "@rps/game-core",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,7 +12,7 @@
     "test": "vitest run --coverage"
   },
   "dependencies": {
-    "@jnp/shared": "workspace:*"
+    "@rps/shared": "workspace:*"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^5.1.2",

@@ -1,4 +1,4 @@
-import type { MeResponse } from '@jnp/shared';
+import type { MeResponse } from '@rps/shared';
 import { describe, expect, it, vi } from 'vitest';
 import { ApiError, createApi, type Api } from './api';
 import { formatCents } from './format';

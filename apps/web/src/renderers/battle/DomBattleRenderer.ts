@@ -2,8 +2,8 @@
  * Prototype battle renderer: plain DOM + CSS (styles in theme/battle.css).
  * Builds its elements once on mount, then patches only what changed on each update.
  */
-import { formatCents, type MatchCues, type MatchView } from '@jnp/client-core';
-import { CARDS, type Card } from '@jnp/shared';
+import { formatCents, type MatchCues, type MatchView } from '@rps/client-core';
+import { CARDS, type Card } from '@rps/shared';
 import { createAvatarSvg } from '../../skins/avatar-shapes';
 import { CARD_BACK_GLYPH, CARD_SKINS } from '../../skins/cards';
 import type { BattleRenderer, BattleRendererHost } from './BattleRenderer';

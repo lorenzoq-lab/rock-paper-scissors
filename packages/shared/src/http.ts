@@ -23,7 +23,7 @@ export const API = {
   lobby: (slug: string) => `/api/lobbies/${encodeURIComponent(slug)}`,
 } as const;
 
-export const SESSION_COOKIE = 'jnp_session';
+export const SESSION_COOKIE = 'rps_session';
 
 export const signupRequestSchema = z.strictObject({
   username: usernameSchema,

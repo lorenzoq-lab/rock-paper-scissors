@@ -1,4 +1,4 @@
-import type { MeResponse, ServerMessage } from '@jnp/shared';
+import type { MeResponse, ServerMessage } from '@rps/shared';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Api } from './api';
 import { createClockSync } from './clock';

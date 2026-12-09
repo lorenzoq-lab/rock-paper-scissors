@@ -4,7 +4,7 @@ import {
   SESSION_COOKIE,
   signupRequestSchema,
   updateProfileRequestSchema,
-} from '@jnp/shared';
+} from '@rps/shared';
 import type { FastifyInstance, FastifyReply } from 'fastify';
 import type { SessionService } from '../auth/sessions';
 import type { Config } from '../config';

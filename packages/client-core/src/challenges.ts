@@ -1,5 +1,5 @@
 /** Lobby challenges: your one pending challenge (sent or received) and the last outcome. */
-import type { ErrorCode, PublicPlayer, ServerMessage, ServerMessageOf } from '@jnp/shared';
+import type { ErrorCode, PublicPlayer, ServerMessage, ServerMessageOf } from '@rps/shared';
 import type { Connection } from './connection';
 import { createStore, type Store } from './store';
 

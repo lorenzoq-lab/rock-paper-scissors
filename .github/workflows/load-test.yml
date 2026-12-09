@@ -19,17 +19,17 @@ jobs:
       postgres:
         image: postgres:16-alpine
         env:
-          POSTGRES_USER: jnp
-          POSTGRES_PASSWORD: jnp_ci_password
-          POSTGRES_DB: jnp
+          POSTGRES_USER: rps
+          POSTGRES_PASSWORD: rps_ci_password
+          POSTGRES_DB: rps
         ports: ['5432:5432']
         options: >-
-          --health-cmd "pg_isready -U jnp -d jnp"
+          --health-cmd "pg_isready -U rps -d rps"
           --health-interval 2s
           --health-timeout 3s
           --health-retries 20
     env:
-      DATABASE_URL: postgres://jnp:jnp_ci_password@localhost:5432/jnp
+      DATABASE_URL: postgres://rps:rps_ci_password@localhost:5432/rps
       NODE_ENV: production
       PORT: '3400'
       WEB_ORIGIN: http://localhost:3400
@@ -45,12 +45,12 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm --filter @jnp/server migrate:prod
+      - run: pnpm --filter @rps/server migrate:prod
       - name: Run
         run: |
           node apps/server/dist/index.js > server.log 2>&1 &
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:3400/api/ready && break; sleep 1; done
-          pnpm --silent --filter @jnp/server loadtest -- --base http://127.0.0.1:3400 \
+          pnpm --silent --filter @rps/server loadtest -- --base http://127.0.0.1:3400 \
             --origin http://localhost:3400 --players "${{ inputs.players }}" \
             --think-max "${{ inputs.think_max_ms }}" --metrics-token "$METRICS_TOKEN" --json \
             | tee result.json

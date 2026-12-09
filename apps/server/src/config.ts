@@ -27,9 +27,9 @@ const envSchema = z
     /** Serve the built web app (apps/web/dist) from this server. Default: on in production. */
     SERVE_WEB: z.enum(['true', 'false']).optional(),
     // Dev/E2E-only round timing overrides (ignored in production).
-    JNP_ROUND_MS: z.coerce.number().int().min(500).optional(),
-    JNP_INTRO_MS: z.coerce.number().int().min(0).optional(),
-    JNP_REVEAL_MS: z.coerce.number().int().min(0).optional(),
+    RPS_ROUND_MS: z.coerce.number().int().min(500).optional(),
+    RPS_INTRO_MS: z.coerce.number().int().min(0).optional(),
+    RPS_REVEAL_MS: z.coerce.number().int().min(0).optional(),
   })
   .transform((env, ctx) => {
     const isProd = env.NODE_ENV === 'production';
@@ -67,9 +67,9 @@ const envSchema = z
       matchTiming: isProd
         ? {}
         : {
-            ...(env.JNP_ROUND_MS !== undefined && { roundMs: env.JNP_ROUND_MS }),
-            ...(env.JNP_INTRO_MS !== undefined && { introMs: env.JNP_INTRO_MS }),
-            ...(env.JNP_REVEAL_MS !== undefined && { revealMs: env.JNP_REVEAL_MS }),
+            ...(env.RPS_ROUND_MS !== undefined && { roundMs: env.RPS_ROUND_MS }),
+            ...(env.RPS_INTRO_MS !== undefined && { introMs: env.RPS_INTRO_MS }),
+            ...(env.RPS_REVEAL_MS !== undefined && { revealMs: env.RPS_REVEAL_MS }),
           },
     };
   });

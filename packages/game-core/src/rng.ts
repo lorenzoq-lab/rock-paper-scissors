@@ -1,4 +1,4 @@
-import { CARDS, type Card } from '@jnp/shared';
+import { CARDS, type Card } from '@rps/shared';
 
 /**
  * Injected randomness. The server passes a crypto-backed implementation;

@@ -2,7 +2,7 @@
  * Routes validated client intents to services, and builds the connect snapshot.
  * Keeps the gateway transport-only and the services socket-free.
  */
-import type { ClientMessage } from '@jnp/shared';
+import type { ClientMessage } from '@rps/shared';
 import { AppError } from '../http/errors';
 import type { AccountService } from '../services/accounts';
 import type { ChallengeService } from '../services/challenge';

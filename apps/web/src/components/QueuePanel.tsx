@@ -1,5 +1,5 @@
-import { formatCents } from '@jnp/client-core';
-import { QUEUE_POOLS_CENTS } from '@jnp/shared';
+import { formatCents } from '@rps/client-core';
+import { QUEUE_POOLS_CENTS } from '@rps/shared';
 import { realtime, session } from '../client';
 import { useStore } from '../hooks/useStore';
 

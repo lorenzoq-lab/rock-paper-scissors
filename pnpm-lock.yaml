@@ -230,10 +230,10 @@ importers:
       '@fastify/static':
         specifier: ^11.0.0
         version: 11.0.0
-      '@jnp/game-core':
+      '@rps/game-core':
         specifier: workspace:*
         version: link:../../packages/game-core
-      '@jnp/shared':
+      '@rps/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       '@node-rs/argon2':
@@ -273,10 +273,10 @@ importers:
 
   apps/web:
     dependencies:
-      '@jnp/client-core':
+      '@rps/client-core':
         specifier: workspace:*
         version: link:../../packages/client-core
-      '@jnp/shared':
+      '@rps/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       react:
@@ -301,13 +301,13 @@ importers:
 
   packages/client-core:
     dependencies:
-      '@jnp/shared':
+      '@rps/shared':
         specifier: workspace:*
         version: link:../shared
 
   packages/game-core:
     dependencies:
-      '@jnp/shared':
+      '@rps/shared':
         specifier: workspace:*
         version: link:../shared
     devDependencies:

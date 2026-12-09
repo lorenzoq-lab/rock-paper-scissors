@@ -1,4 +1,4 @@
-import { formatCents } from '@jnp/client-core';
+import { formatCents } from '@rps/client-core';
 import { session } from '../client';
 import { AvatarPicker } from '../components/AvatarPicker';
 import { useStore } from '../hooks/useStore';

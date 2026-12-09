@@ -26,8 +26,8 @@ import {
   type RejectReason,
   type Seat,
   type StepResult,
-} from '@jnp/game-core';
-import type { Card, PublicPlayer, ServerMessageOf } from '@jnp/shared';
+} from '@rps/game-core';
+import type { Card, PublicPlayer, ServerMessageOf } from '@rps/shared';
 import { and, eq, inArray } from 'drizzle-orm';
 import { PG_UNIQUE_VIOLATION, pgErrorCode, type Db } from '../db/client';
 import { matches, matchPlayers, matchRounds, users } from '../db/schema';

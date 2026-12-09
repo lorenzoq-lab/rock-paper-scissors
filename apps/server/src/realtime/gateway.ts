@@ -18,7 +18,7 @@ import {
   WS_PATH,
   type ClientMessage,
   type ServerMessage,
-} from '@jnp/shared';
+} from '@rps/shared';
 import { WebSocketServer, type RawData, type WebSocket } from 'ws';
 import type { SessionService, SessionUser } from '../auth/sessions';
 import type { Config } from '../config';

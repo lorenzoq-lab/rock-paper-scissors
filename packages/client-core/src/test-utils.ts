@@ -1,5 +1,5 @@
 /** Test helpers (not exported from the package index). */
-import type { ClientMessage, ServerMessage } from '@jnp/shared';
+import type { ClientMessage, ServerMessage } from '@rps/shared';
 import type { SocketLike } from './connection';
 
 export class FakeSocket implements SocketLike {

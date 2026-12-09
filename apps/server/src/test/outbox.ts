@@ -1,4 +1,4 @@
-import type { ServerMessage, ServerMessageOf, ServerMessageType } from '@jnp/shared';
+import type { ServerMessage, ServerMessageOf, ServerMessageType } from '@rps/shared';
 import type { Outbox } from '../realtime/outbox';
 
 /** Records every message so tests can assert exactly what each player was told. */

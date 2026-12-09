@@ -2,7 +2,7 @@
  * Load generator: N bots sign up, connect over WebSocket, all queue for one pool at once, and
  * play every match to the end with human-like think times.
  *
- *   pnpm --filter @jnp/server loadtest -- --base http://127.0.0.1:3001 --players 1000
+ *   pnpm --filter @rps/server loadtest -- --base http://127.0.0.1:3001 --players 1000
  *
  * Measures (client-observed, so they include network + the bot process's own delay):
  *   queue → match:found        matchmaking + escrow transaction
@@ -13,7 +13,7 @@
  * The target server needs AUTH_RATE_LIMIT_PER_MIN raised (all bots sign up from one IP).
  */
 import { parseArgs } from 'node:util';
-import { WS_PATH, type ServerMessage } from '@jnp/shared';
+import { WS_PATH, type ServerMessage } from '@rps/shared';
 import WebSocket from 'ws';
 
 const { values: args } = parseArgs({
@@ -81,7 +81,7 @@ async function signup(i: number): Promise<string> {
     body: JSON.stringify({ username, password: `lt-pass-${username}`, avatar: 'circle' }),
   });
   if (res.status !== 201) throw new Error(`signup ${res.status}: ${await res.text()}`);
-  return /jnp_session=([^;]+)/.exec(res.headers.get('set-cookie') ?? '')![1]!;
+  return /rps_session=([^;]+)/.exec(res.headers.get('set-cookie') ?? '')![1]!;
 }
 
 class Bot {
@@ -97,7 +97,7 @@ class Bot {
   connect(): Promise<void> {
     return new Promise((resolve, reject) => {
       this.ws = new WebSocket(WS_URL, {
-        headers: { cookie: `jnp_session=${this.token}`, origin: ORIGIN },
+        headers: { cookie: `rps_session=${this.token}`, origin: ORIGIN },
       });
       this.ws.on('message', (raw) => this.onMessage(JSON.parse(String(raw)) as ServerMessage));
       this.ws.once('open', () => {
@@ -217,7 +217,7 @@ try {
   const text = await (await fetch(`${BASE}/api/metrics`, { headers })).text();
   for (const line of text.split('\n')) {
     const m = /^([a-z0-9_]+(?:\{[^}]*\})?) ([0-9.e+-]+)$/.exec(line);
-    if (m && /^(jnp_|nodejs_|process_)/.test(m[1]!)) serverMetrics[m[1]!] = Number(m[2]);
+    if (m && /^(rps_|nodejs_|process_)/.test(m[1]!)) serverMetrics[m[1]!] = Number(m[2]);
   }
 } catch {
   serverMetrics = {};
@@ -249,8 +249,8 @@ const result = {
     roundResolution: summary(samples.resolve),
   },
   server: {
-    roundResolveP95Ms_bucket: histP95('jnp_round_resolve_ms'),
-    settleP95Ms_bucket: histP95('jnp_settle_ms'),
+    roundResolveP95Ms_bucket: histP95('rps_round_resolve_ms'),
+    settleP95Ms_bucket: histP95('rps_settle_ms'),
     eventLoopDelayP99Ms: serverMetrics['nodejs_eventloop_delay_p99_ms'],
     residentMemoryMB: serverMetrics['process_resident_memory_bytes']
       ? Math.round(serverMetrics['process_resident_memory_bytes'] / 1e6)

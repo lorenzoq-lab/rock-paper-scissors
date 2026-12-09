@@ -1,4 +1,4 @@
-import type { ServerMessage } from '@jnp/shared';
+import type { ServerMessage } from '@rps/shared';
 
 /**
  * How services talk to clients. Services never touch sockets; the WebSocket gateway

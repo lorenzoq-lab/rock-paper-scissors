@@ -1,4 +1,4 @@
-import { LOBBY_MAX_PLAYERS, type PublicPlayer } from '@jnp/shared';
+import { LOBBY_MAX_PLAYERS, type PublicPlayer } from '@rps/shared';
 import { eq } from 'drizzle-orm';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Db, DbHandle } from '../db/client';

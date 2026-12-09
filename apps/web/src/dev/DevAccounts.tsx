@@ -9,7 +9,7 @@
  * These accounts exist only in your local dev database. The App only renders this component
  * when `import.meta.env.DEV` is true, so Vite drops it (and the password) from production builds.
  */
-import type { Avatar } from '@jnp/shared';
+import type { Avatar } from '@rps/shared';
 import { useState } from 'react';
 import { session } from '../client';
 import { AvatarIcon } from '../skins/avatars';

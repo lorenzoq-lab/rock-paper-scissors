@@ -36,7 +36,7 @@ import {
   HEARTS_MIN,
   LOBBY_MAX_PLAYERS,
   ROUND_MS,
-} from '@jnp/shared';
+} from '@rps/shared';
 
 const createdAt = () => timestamp('created_at', { withTimezone: true }).notNull().defaultNow();
 const cents = (name: string) => bigint(name, { mode: 'number' });

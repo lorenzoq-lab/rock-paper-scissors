@@ -1,4 +1,4 @@
-# Tasks — Jack and Poy (Real-time Wager RPS)
+# Tasks — Rock Paper Scissors (Real-time Wager)
 
 > Phased build plan. Each phase ends in a **Done when** check that must pass before the next phase starts.
 > Format: `- [ ] Task — notes`
@@ -93,7 +93,7 @@
 - **Done when:** a player opening a lobby link can join, be challenged, accept, play, and return to the lobby ✅ (Playwright + manual).
 
 ## Phase 6 — Performance & Polish (built ✅ 2026-12-06 · deploy ⏳ waiting on hosting choice)
-- [x] Load generator (Node + `ws`, instead of a k6 binary download): `pnpm --filter @jnp/server loadtest`. N bots sign up, connect, queue and play to the end; reports client latencies + server metrics
+- [x] Load generator (Node + `ws`, instead of a k6 binary download): `pnpm --filter @rps/server loadtest`. N bots sign up, connect, queue and play to the end; reports client latencies + server metrics
 - [x] **Result, 1,000 sockets / 500 matches, local PGlite:** 500/500 matches, 3,079 rounds, 0 errors · round resolution p95 **3.8 ms** (p99 5.2) · pick→ack p95 3.4 ms · event-loop p99 23 ms · 460 MB RSS
 - [x] Queue burst (1,000 joins at once) → match found p95 ~1 s on PGlite: pairing now starts matches concurrently (helps on real Postgres with a pool); test added
 - [x] Decision: **keep `ws`** — the socket layer isn't the bottleneck (PGlite is, and it's dev-only)

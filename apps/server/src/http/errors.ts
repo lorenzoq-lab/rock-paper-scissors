@@ -1,4 +1,4 @@
-import type { ApiErrorBody, ErrorCode } from '@jnp/shared';
+import type { ApiErrorBody, ErrorCode } from '@rps/shared';
 import type { FastifyError, FastifyInstance } from 'fastify';
 import { z } from 'zod';
 

@@ -1,11 +1,11 @@
-import { formatCents, type ChallengeNotice } from '@jnp/client-core';
+import { formatCents, type ChallengeNotice } from '@rps/client-core';
 import {
   CHALLENGE_WAGER_MAX_CENTS,
   CHALLENGE_WAGER_MIN_CENTS,
   HEARTS_MAX,
   HEARTS_MIN,
   type PublicPlayer,
-} from '@jnp/shared';
+} from '@rps/shared';
 import { useState, type FormEvent } from 'react';
 import { realtime } from '../client';
 import { useServerNow } from '../hooks/useServerNow';

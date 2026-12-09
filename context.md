@@ -1,4 +1,4 @@
-# Context — Jack and Poy (Real-time Wager RPS)
+# Context — Rock Paper Scissors (Real-time Wager)
 
 > The why, what and how of the project, plus the frameworks, processes and methodologies we follow.
 > Status: **design approved pending open questions** (see `self-learning.md` → Open questions). No code yet.
@@ -6,7 +6,7 @@
 ---
 
 ## 1. Why
-- **What it is:** A real-time, multiplayer, wager-based Rock Paper Scissors (Jack en Poy) web app.
+- **What it is:** A real-time, multiplayer, wager-based Rock Paper Scissors web app.
 - **Priorities, in order:**
   1. Clean, scalable, **server-authoritative** architecture
   2. Low latency

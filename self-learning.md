@@ -1,4 +1,4 @@
-# Self Learning — Jack and Poy (Real-time Wager RPS)
+# Self Learning — Rock Paper Scissors (Real-time Wager)
 
 > What Claude has learned during this project: decisions, gotchas, preferences and fixes,
 > so future sessions don't repeat mistakes or re-ask settled questions.
@@ -47,7 +47,7 @@
 - **2026-12-06 — Supabase auto-exposes the `public` schema over HTTP (PostgREST)** with a key that is public by design. Tables without RLS would leak password hashes and wallets. The fix is RLS on every table (migration `0001_enable_rls`) plus turning the Data API off. Our server connects as the table owner, so RLS doesn't restrict it.
 - **2026-12-06 — node-postgres lets URL params override the `ssl` object.** With a CA cert, `pgPoolConfig` strips `sslmode` and related params from the URL, or verification against our CA would be silently replaced.
 - **2026-12-06 — Not yet verified against a real Supabase project:** TLS verification through the session pooler, and the pooler's connection limit vs `DATABASE_POOL_MAX` (default 10). Check both on the first `fly deploy`.
-- **2026-12-06 — Load test baseline (local, PGlite, 1,000 sockets / 500 matches):** round resolution p95 3.8 ms, pick→ack p95 3.4 ms, event-loop p99 ~23 ms, ~460 MB. PGlite runs in the server's thread, so it dominates the event-loop delay; real Postgres should be better. **How to apply:** re-run `pnpm --filter @jnp/server loadtest` after any change to the match or wallet paths, and compare against these numbers.
+- **2026-12-06 — Load test baseline (local, PGlite, 1,000 sockets / 500 matches):** round resolution p95 3.8 ms, pick→ack p95 3.4 ms, event-loop p99 ~23 ms, ~460 MB. PGlite runs in the server's thread, so it dominates the event-loop delay; real Postgres should be better. **How to apply:** re-run `pnpm --filter @rps/server loadtest` after any change to the match or wallet paths, and compare against these numbers.
 - **2026-12-06 — Never write files through `node -e "…"` inside a double-quoted bash string if the content has backticks.** Bash runs them as command substitution: two comments in match.ts lost words this way. Use the Write/Edit tools, or a quoted heredoc (`<<'EOF'`).
 - **2026-12-06 — Fastify allows one not-found handler per scope.** The SPA fallback (serve index.html for `/lobby/*`) therefore lives inside the app-wide handler in `errors.ts`, switched on by `config.serveWeb`.
 - **2026-12-06 — `@fastify/static` v11's `setHeaders` gets a Fastify reply** (`res.header`), not a raw `ServerResponse`.
@@ -69,7 +69,7 @@
 - **2026-12-06 — `isInMatch()` turns true before `match:found` is sent** (players are reserved synchronously while the escrow transaction runs). In tests, wait for the message, not the flag.
 - **2026-12-06 — Crash recovery is needed in dev too:** `tsx watch` restarts the server on every save. Without `recoverOnBoot()`, the DB partial unique index would block anyone caught mid-match from ever playing again.
 - **2026-12-06 — WS close codes:** 4001 = replaced by a newer tab, 4002 = logged out, 1008 = flood. The client does not reconnect on these. Any other close triggers a reconnect with jittered backoff (0.5 s → 8 s).
-- **2026-12-06 — Dev/E2E timing knobs:** `JNP_ROUND_MS`, `JNP_INTRO_MS`, `JNP_REVEAL_MS`, ignored in production. The E2E tests use a 3 s round. `JNP_SERVER_URL` points Vite's proxy at another server.
+- **2026-12-06 — Dev/E2E timing knobs:** `RPS_ROUND_MS`, `RPS_INTRO_MS`, `RPS_REVEAL_MS`, ignored in production. The E2E tests use a 3 s round. `RPS_SERVER_URL` points Vite's proxy at another server.
 - **2026-12-06 — Playwright runs locally in installed Edge (`channel: 'msedge'`), so no browser download is needed.** CI installs Chromium. E2E uses ports 3101/5174 and an in-memory DB, so it never touches dev data.
 - **2026-12-06 — Result screen wording:** "+$10" read as profit when it was the pot (the net gain is +$5). It now says "You won the $10 pot". **How to apply:** in money UI, distinguish pot, stake and net.
 - **2026-12-06 — Property tests need an independent oracle.** The first version only checked that the engine agreed with itself, and missed planted bugs like "a tie costs a heart". The fix was to check RPS outcomes against a hand-written loser table and to check every accepted pick against its window. **How to apply:** when adding an engine rule, plant a bug (sed in a backup copy) and confirm a property test fails before trusting it.

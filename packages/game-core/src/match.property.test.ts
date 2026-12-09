@@ -3,7 +3,7 @@
  * out-of-order, late, early, duplicate and wrong-round events) and random RNG output, then
  * checks the engine's invariants after EVERY step.
  */
-import { CARDS, HEARTS_MAX, HEARTS_MIN, type Card } from '@jnp/shared';
+import { CARDS, HEARTS_MAX, HEARTS_MIN, type Card } from '@rps/shared';
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import {

@@ -9,7 +9,7 @@
  * - Leaving the lobby or disconnecting cancels the player's pending challenge.
  */
 import { randomUUID } from 'node:crypto';
-import { CHALLENGE_TTL_MS, type PublicPlayer } from '@jnp/shared';
+import { CHALLENGE_TTL_MS, type PublicPlayer } from '@rps/shared';
 import { AppError } from '../http/errors';
 import type { Outbox } from '../realtime/outbox';
 import type { LobbyService } from './lobby';

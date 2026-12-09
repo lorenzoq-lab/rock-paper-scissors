@@ -1,5 +1,5 @@
-import { formatCents, selectLobbyPlayers } from '@jnp/client-core';
-import type { PublicPlayer } from '@jnp/shared';
+import { formatCents, selectLobbyPlayers } from '@rps/client-core';
+import type { PublicPlayer } from '@rps/shared';
 import { useState } from 'react';
 import { realtime, session } from '../client';
 import {

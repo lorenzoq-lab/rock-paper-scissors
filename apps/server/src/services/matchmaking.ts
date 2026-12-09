@@ -8,7 +8,7 @@
  * - Live counts are broadcast to everyone, throttled, and only when they change.
  * - Queue state is in memory: no money is locked while queuing. (Redis later, for multiple nodes.)
  */
-import { QUEUE_COUNTS_THROTTLE_MS, QUEUE_POOLS_CENTS, type QueuePoolCents } from '@jnp/shared';
+import { QUEUE_COUNTS_THROTTLE_MS, QUEUE_POOLS_CENTS, type QueuePoolCents } from '@rps/shared';
 import { AppError } from '../http/errors';
 import type { Outbox } from '../realtime/outbox';
 import { DRAINING_MESSAGE, type MatchService } from './match';

@@ -4,7 +4,7 @@ import {
   type ErrorCode,
   type QueuePoolCents,
   type ServerMessage,
-} from '@jnp/shared';
+} from '@rps/shared';
 import type { Connection } from './connection';
 import { createStore, type Store } from './store';
 

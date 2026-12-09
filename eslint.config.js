@@ -64,7 +64,7 @@ export default defineConfig(
         {
           paths: noNodeApis('shared must stay runtime-agnostic (no Node APIs).').paths,
           patterns: [
-            { group: ['@jnp/*'], message: 'shared must not depend on other workspace packages.' },
+            { group: ['@rps/*'], message: 'shared must not depend on other workspace packages.' },
             noNodeApis('shared must stay runtime-agnostic (no Node APIs).').pattern,
           ],
         },
@@ -82,8 +82,8 @@ export default defineConfig(
           paths: noNodeApis('game-core must be pure (no I/O).').paths,
           patterns: [
             {
-              group: ['@jnp/*', '!@jnp/shared'],
-              message: 'game-core may only depend on @jnp/shared.',
+              group: ['@rps/*', '!@rps/shared'],
+              message: 'game-core may only depend on @rps/shared.',
             },
             noNodeApis('game-core must be pure (no I/O).').pattern,
           ],
@@ -119,7 +119,7 @@ export default defineConfig(
               message: 'client-core must not depend on a UI framework.',
             },
             {
-              group: ['@jnp/server'],
+              group: ['@rps/server'],
               message: 'client-core talks to the server over the protocol only.',
             },
           ],
@@ -137,10 +137,10 @@ export default defineConfig(
         {
           patterns: [
             {
-              group: ['@jnp/game-core'],
-              message: 'UI must not run game rules; read view-models from @jnp/client-core.',
+              group: ['@rps/game-core'],
+              message: 'UI must not run game rules; read view-models from @rps/client-core.',
             },
-            { group: ['@jnp/server'], message: 'UI must not import server code.' },
+            { group: ['@rps/server'], message: 'UI must not import server code.' },
           ],
         },
       ],
@@ -148,7 +148,7 @@ export default defineConfig(
         'error',
         {
           name: 'WebSocket',
-          message: 'Use intents from @jnp/client-core instead of opening sockets in the UI.',
+          message: 'Use intents from @rps/client-core instead of opening sockets in the UI.',
         },
       ],
     },

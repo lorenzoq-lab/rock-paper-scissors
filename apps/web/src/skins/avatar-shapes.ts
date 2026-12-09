@@ -2,7 +2,7 @@
  * Avatar skin data — framework-free, so React screens and any battle renderer (DOM today,
  * canvas/PixiJS later) draw avatars from the same registry. Data only stores the id.
  */
-import type { Avatar } from '@jnp/shared';
+import type { Avatar } from '@rps/shared';
 
 export interface AvatarSkin {
   label: string;

@@ -1,10 +1,10 @@
-# Fly.io config for Jack and Poy. See DEPLOY.md → "Fly.io".
+# Fly.io config for Rock Paper Scissors. See DEPLOY.md → "Fly.io".
 #
 # ⚠ Exactly ONE machine. Queues, lobbies and live matches live in memory, and a booting
 #   machine voids/settles every match the database still marks as active. Never scale above
 #   1 and never use a blue-green / canary deploy (they run two machines at once).
 
-app = "jackandpoy"        # must be globally unique on Fly — change it (and WEB_ORIGIN below)
+app = "rockpaperscissors"  # must be globally unique on Fly — change it (and WEB_ORIGIN below)
 primary_region = "iad"     # put it in the same region as your Postgres; `fly platform regions`
 
 [build]
@@ -22,7 +22,7 @@ primary_region = "iad"     # put it in the same region as your Postgres; `fly pl
   NODE_ENV = "production"
   HOST = "0.0.0.0"
   PORT = "3000"
-  WEB_ORIGIN = "https://jackandpoy.fly.dev"   # must match the public URL exactly
+  WEB_ORIGIN = "https://rockpaperscissors.fly.dev"  # must match the public URL exactly
   TRUST_PROXY = "true"                        # Fly's edge proxy sets X-Forwarded-For
   SHUTDOWN_GRACE_MS = "120000"
   LOG_LEVEL = "info"

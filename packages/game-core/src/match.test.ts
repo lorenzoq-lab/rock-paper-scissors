@@ -1,4 +1,4 @@
-import type { Card } from '@jnp/shared';
+import type { Card } from '@rps/shared';
 import { describe, expect, it } from 'vitest';
 import {
   createMatch,

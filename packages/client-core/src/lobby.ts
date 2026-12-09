@@ -9,7 +9,7 @@ import type {
   LobbySummary,
   ServerMessage,
   ServerMessageOf,
-} from '@jnp/shared';
+} from '@rps/shared';
 import type { Connection } from './connection';
 import { createStore, type Store } from './store';
 

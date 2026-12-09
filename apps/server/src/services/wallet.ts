@@ -13,7 +13,7 @@
  *  - Audited: money only moves inside `wallet.transaction()`, which emits one audit record per
  *    applied txn AFTER the DB commits (a rolled-back transfer never appears in the audit log).
  */
-import { SIGNUP_BONUS_CENTS } from '@jnp/shared';
+import { SIGNUP_BONUS_CENTS } from '@rps/shared';
 import { and, eq, sql } from 'drizzle-orm';
 import type { Db, Executor, Tx } from '../db/client';
 import { ledgerEntries, ledgerTxns, wallets } from '../db/schema';

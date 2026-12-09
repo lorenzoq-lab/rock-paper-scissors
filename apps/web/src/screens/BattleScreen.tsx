@@ -1,4 +1,4 @@
-import { selectMatchView } from '@jnp/client-core';
+import { selectMatchView } from '@rps/client-core';
 import { useEffect, useRef } from 'react';
 import { realtime } from '../client';
 import { useStore } from '../hooks/useStore';

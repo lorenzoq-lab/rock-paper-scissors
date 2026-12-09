@@ -15,7 +15,7 @@ import {
   type MeResponse,
   type SignupRequest,
   type UpdateProfileRequest,
-} from '@jnp/shared';
+} from '@rps/shared';
 
 export class ApiError extends Error {
   constructor(

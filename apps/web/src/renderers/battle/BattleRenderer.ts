@@ -8,8 +8,8 @@
  * Today: DomBattleRenderer (plain DOM + CSS). Later: a PixiJS/canvas renderer implementing
  * this same interface — nothing else in the app changes.
  */
-import type { MatchCues, MatchView } from '@jnp/client-core';
-import type { Card } from '@jnp/shared';
+import type { MatchCues, MatchView } from '@rps/client-core';
+import type { Card } from '@rps/shared';
 
 export interface BattleRendererHost {
   pick(card: Card): void;

@@ -44,7 +44,7 @@ export function App() {
             if (!current) navigate('/');
           }}
         >
-          Jack and Poy
+          Rock Paper Scissors
         </a>
       </h1>
       {connection.status === 'closed' && (

@@ -1,5 +1,5 @@
 {
-  "name": "@jnp/client-core",
+  "name": "@rps/client-core",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,6 +12,6 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@jnp/shared": "workspace:*"
+    "@rps/shared": "workspace:*"
   }
 }

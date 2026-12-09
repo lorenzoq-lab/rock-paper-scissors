@@ -22,7 +22,7 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: 'pnpm --filter @jnp/server start',
+      command: 'pnpm --filter @rps/server start',
       url: `http://127.0.0.1:${SERVER_PORT}/api/health`,
       reuseExistingServer: false,
       timeout: 60_000,
@@ -32,17 +32,17 @@ export default defineConfig({
         WEB_ORIGIN: WEB_URL,
         AUTH_RATE_LIMIT_PER_MIN: '1000',
         LOG_LEVEL: 'warn',
-        JNP_ROUND_MS: '3000',
-        JNP_INTRO_MS: '300',
-        JNP_REVEAL_MS: '800',
+        RPS_ROUND_MS: '3000',
+        RPS_INTRO_MS: '300',
+        RPS_REVEAL_MS: '800',
       },
     },
     {
-      command: `pnpm --filter @jnp/web exec vite --port ${WEB_PORT} --strictPort`,
+      command: `pnpm --filter @rps/web exec vite --port ${WEB_PORT} --strictPort`,
       url: WEB_URL,
       reuseExistingServer: false,
       timeout: 60_000,
-      env: { JNP_SERVER_URL: `http://127.0.0.1:${SERVER_PORT}` },
+      env: { RPS_SERVER_URL: `http://127.0.0.1:${SERVER_PORT}` },
     },
   ],
 });

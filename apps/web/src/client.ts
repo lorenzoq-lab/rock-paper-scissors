@@ -2,8 +2,8 @@
  * Composition root for the client: one API client and one instance of each controller.
  * Screens import from here; they never construct their own.
  */
-import { createApi, createRealtime, createSession } from '@jnp/client-core';
-import { WS_PATH } from '@jnp/shared';
+import { createApi, createRealtime, createSession } from '@rps/client-core';
+import { WS_PATH } from '@rps/shared';
 
 export const api = createApi();
 export const session = createSession(api);

@@ -25,7 +25,7 @@ import {
   ROUND_MS,
   ROUND_REVEAL_MS,
   type Card,
-} from '@jnp/shared';
+} from '@rps/shared';
 import { randomCard, type Rng } from './rng';
 import { resolveCards } from './rules';
 

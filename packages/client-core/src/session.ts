@@ -9,7 +9,7 @@ import type {
   MeResponse,
   PublicPlayer,
   SignupRequest,
-} from '@jnp/shared';
+} from '@rps/shared';
 import { ApiError, type Api } from './api';
 import { createStore, type Store } from './store';
 

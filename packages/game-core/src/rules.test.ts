@@ -1,4 +1,4 @@
-import { CARDS } from '@jnp/shared';
+import { CARDS } from '@rps/shared';
 import { describe, expect, it } from 'vitest';
 import { randomCard, sequenceRng } from './rng';
 import { beats, resolveCards } from './rules';

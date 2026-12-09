@@ -1,4 +1,4 @@
-# Resources — Jack and Poy (Real-time Wager RPS)
+# Resources — Rock Paper Scissors (Real-time Wager)
 
 > Index of every file and URL needed for this project.
 > Format: `- [Name](path-or-url) — what it is / when to use it`
@@ -30,7 +30,7 @@
 - [OWASP WebSocket Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/WebSocket_Security_Cheat_Sheet.html) — origin checks, auth on upgrade, rate limits
 
 ## Learning
-- [Jack and Poy Architecture Guide](https://claude.ai/artifact/NUHVtRnQRTeUvWHDtTEeUo) — how the system works (diagrams) + an 11-stage learning path mapped to this repo's files
+- [Rock Paper Scissors Architecture Guide](https://claude.ai/artifact/NUHVtRnQRTeUvWHDtTEeUo) — how the system works (diagrams) + an 11-stage learning path mapped to this repo's files
 
 ## Local testing
 - Run: `pnpm dev` (project root) → http://localhost:5173. Stop: Ctrl+C. Local data: `apps/server/.data` (delete to reset)
@@ -54,7 +54,7 @@
 - [fly.toml](fly.toml) + [.github/workflows/deploy-fly.yml](.github/workflows/deploy-fly.yml) — Fly.io config and manual deploy workflow
 - [Fly.io docs](https://fly.io/docs/) · [fly.toml reference](https://fly.io/docs/reference/configuration/) · [Fly Managed Postgres](https://fly.io/docs/mpg/) — hosting
 - [DEPLOY.md](DEPLOY.md) + [Dockerfile](Dockerfile) — how to deploy (env vars, health checks, graceful deploys, monitoring)
-- [apps/server/scripts/loadtest.ts](apps/server/scripts/loadtest.ts) — load generator (`pnpm --filter @jnp/server loadtest`)
+- [apps/server/scripts/loadtest.ts](apps/server/scripts/loadtest.ts) — load generator (`pnpm --filter @rps/server loadtest`)
 - [apps/server/scripts/build.mjs](apps/server/scripts/build.mjs) — production bundle
 - [apps/server/src/http/ops-routes.ts](apps/server/src/http/ops-routes.ts) + [ops/metrics.ts](apps/server/src/ops/metrics.ts) — `/api/ready`, `/api/metrics`
 - [.github/workflows/load-test.yml](.github/workflows/load-test.yml) — manual load test on real Postgres

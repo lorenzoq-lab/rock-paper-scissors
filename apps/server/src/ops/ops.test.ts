@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { API, SESSION_COOKIE } from '@jnp/shared';
+import { API, SESSION_COOKIE } from '@rps/shared';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildApp } from '../app';
 import { loadConfig } from '../config';
@@ -25,23 +25,23 @@ const TOKEN = 'a-very-secret-metrics-token';
 describe('Metrics registry', () => {
   it('renders counters, labelled gauges and histograms in Prometheus format', () => {
     const m = new Metrics();
-    const c = m.counter('jnp_things_total', 'Things');
+    const c = m.counter('rps_things_total', 'Things');
     c.inc();
     c.inc(2, { kind: 'payout' });
-    m.gauge('jnp_pool', 'Per pool', () => ({ label: 'pool', values: { 500: 3 } }));
-    const h = m.histogram('jnp_latency_ms', 'Latency', [10, 100]);
+    m.gauge('rps_pool', 'Per pool', () => ({ label: 'pool', values: { 500: 3 } }));
+    const h = m.histogram('rps_latency_ms', 'Latency', [10, 100]);
     h.observe(5);
     h.observe(50);
     h.observe(500);
     const out = m.render();
-    expect(out).toContain('# TYPE jnp_things_total counter');
-    expect(out).toContain('jnp_things_total 1');
-    expect(out).toContain('jnp_things_total{kind="payout"} 2');
-    expect(out).toContain('jnp_pool{pool="500"} 3');
-    expect(out).toContain('jnp_latency_ms_bucket{le="10"} 1');
-    expect(out).toContain('jnp_latency_ms_bucket{le="100"} 2');
-    expect(out).toContain('jnp_latency_ms_bucket{le="+Inf"} 3');
-    expect(out).toContain('jnp_latency_ms_sum 555');
+    expect(out).toContain('# TYPE rps_things_total counter');
+    expect(out).toContain('rps_things_total 1');
+    expect(out).toContain('rps_things_total{kind="payout"} 2');
+    expect(out).toContain('rps_pool{pool="500"} 3');
+    expect(out).toContain('rps_latency_ms_bucket{le="10"} 1');
+    expect(out).toContain('rps_latency_ms_bucket{le="100"} 2');
+    expect(out).toContain('rps_latency_ms_bucket{le="+Inf"} 3');
+    expect(out).toContain('rps_latency_ms_sum 555');
   });
 });
 
@@ -50,8 +50,8 @@ describe('/api/metrics access', () => {
     const app = await buildApp(loadConfig({ NODE_ENV: 'test' }), { db: handle.db });
     const res = await app.inject({ method: 'GET', url: '/api/metrics' });
     expect(res.statusCode).toBe(200);
-    expect(res.body).toContain('jnp_matches_active 0');
-    expect(res.body).toContain('jnp_ws_connections 0');
+    expect(res.body).toContain('rps_matches_active 0');
+    expect(res.body).toContain('rps_ws_connections 0');
     expect(res.body).toContain('nodejs_eventloop_delay_p99_ms');
     await app.close();
   });
@@ -150,9 +150,9 @@ describe('graceful drain', () => {
 describe('serving the web app (production mode)', () => {
   let dist: string;
   beforeAll(() => {
-    dist = mkdtempSync(join(tmpdir(), 'jnp-web-'));
+    dist = mkdtempSync(join(tmpdir(), 'rps-web-'));
     mkdirSync(join(dist, 'assets'));
-    writeFileSync(join(dist, 'index.html'), '<!doctype html><title>Jack and Poy</title>');
+    writeFileSync(join(dist, 'index.html'), '<!doctype html><title>Rock Paper Scissors</title>');
     writeFileSync(join(dist, 'assets', 'app-abc123.js'), 'console.log(1)');
     process.env.WEB_DIST_DIR = dist;
   });
@@ -168,13 +168,13 @@ describe('serving the web app (production mode)', () => {
 
     const home = await app.inject({ method: 'GET', url: '/' });
     expect(home.statusCode).toBe(200);
-    expect(home.body).toContain('Jack and Poy');
+    expect(home.body).toContain('Rock Paper Scissors');
     expect(home.headers['content-security-policy']).toContain("default-src 'self'");
     expect(home.headers['x-content-type-options']).toBe('nosniff');
 
     const lobby = await app.inject({ method: 'GET', url: '/lobby/abcd2345' });
     expect(lobby.statusCode).toBe(200);
-    expect(lobby.body).toContain('Jack and Poy');
+    expect(lobby.body).toContain('Rock Paper Scissors');
     expect(lobby.headers['cache-control']).toBe('no-cache');
 
     const asset = await app.inject({ method: 'GET', url: '/assets/app-abc123.js' });
@@ -203,11 +203,11 @@ describe('metrics after real activity', () => {
     await waitFor(() => app.services.matches.activeCount === 0, 10_000);
 
     const out = (await app.inject({ method: 'GET', url: '/api/metrics' })).body;
-    expect(out).toContain('jnp_matches_started_total{source="queue"} 1');
-    expect(out).toContain('jnp_matches_settled_total{reason="forfeit_afk"} 1');
-    expect(out).toMatch(/jnp_money_txns_total\{kind="wager_hold"\} 1/);
-    expect(out).toMatch(/jnp_round_resolve_ms_count 3/);
-    expect(out).toMatch(/jnp_settle_ms_count 1/);
+    expect(out).toContain('rps_matches_started_total{source="queue"} 1');
+    expect(out).toContain('rps_matches_settled_total{reason="forfeit_afk"} 1');
+    expect(out).toMatch(/rps_money_txns_total\{kind="wager_hold"\} 1/);
+    expect(out).toMatch(/rps_round_resolve_ms_count 3/);
+    expect(out).toMatch(/rps_settle_ms_count 1/);
     await app.close();
   });
 });

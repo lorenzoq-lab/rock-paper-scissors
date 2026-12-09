@@ -17,7 +17,7 @@ import {
   type LobbyPlayer,
   type LobbySummary,
   type PublicPlayer,
-} from '@jnp/shared';
+} from '@rps/shared';
 import { eq } from 'drizzle-orm';
 import { PG_UNIQUE_VIOLATION, pgErrorCode, type Db } from '../db/client';
 import { lobbies, users } from '../db/schema';

@@ -1,5 +1,5 @@
 /** Account lifecycle: signup (user + wallet + bonus, atomically), login, profile. */
-import type { Avatar, MeResponse } from '@jnp/shared';
+import type { Avatar, MeResponse } from '@rps/shared';
 import { eq, sql } from 'drizzle-orm';
 import { verifyAgainstDummy, hashPassword, verifyPassword } from '../auth/password';
 import { PG_UNIQUE_VIOLATION, pgErrorCode, type Db } from '../db/client';

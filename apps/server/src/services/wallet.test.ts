@@ -1,4 +1,4 @@
-import { SIGNUP_BONUS_CENTS } from '@jnp/shared';
+import { SIGNUP_BONUS_CENTS } from '@rps/shared';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import type { Db, DbHandle } from '../db/client';
 import { createTestDb, usingRealPostgres } from '../test/db';

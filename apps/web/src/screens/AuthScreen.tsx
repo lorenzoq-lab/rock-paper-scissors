@@ -1,4 +1,4 @@
-import { PASSWORD_MIN, USERNAME_MAX, USERNAME_MIN, type Avatar } from '@jnp/shared';
+import { PASSWORD_MIN, USERNAME_MAX, USERNAME_MIN, type Avatar } from '@rps/shared';
 import { useState, type FormEvent } from 'react';
 import { session } from '../client';
 import { AvatarPicker } from '../components/AvatarPicker';

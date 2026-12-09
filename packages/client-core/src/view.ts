@@ -2,7 +2,7 @@
  * View-models: plain data any renderer can draw (React DOM today, PixiJS later).
  * No rendering decisions here — just "what is true right now", computed against server time.
  */
-import type { Card, PublicPlayer } from '@jnp/shared';
+import type { Card, PublicPlayer } from '@rps/shared';
 import type { ClientMatch, MatchResult, RoundReveal } from './match';
 
 export type MatchPhase =

@@ -1,5 +1,5 @@
-import { sequenceRng } from '@jnp/game-core';
-import type { Card } from '@jnp/shared';
+import { sequenceRng } from '@rps/game-core';
+import type { Card } from '@rps/shared';
 import { eq } from 'drizzle-orm';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Db, DbHandle } from '../db/client';

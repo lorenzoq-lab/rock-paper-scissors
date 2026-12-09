@@ -1,5 +1,5 @@
 /** Card skin registry. Replace glyphs with art/sprites in the visual overhaul. */
-import type { Card } from '@jnp/shared';
+import type { Card } from '@rps/shared';
 
 export interface CardSkin {
   label: string;

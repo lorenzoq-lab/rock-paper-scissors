@@ -1,4 +1,4 @@
-import type { Avatar } from '@jnp/shared';
+import type { Avatar } from '@rps/shared';
 import { AvatarIcon, avatarSkins } from '../skins/avatars';
 
 interface Props {

@@ -12,7 +12,7 @@ import type {
   ServerMessage,
   ServerMessageOf,
   Side,
-} from '@jnp/shared';
+} from '@rps/shared';
 import type { Connection } from './connection';
 import { createEmitter, type Emitter } from './emitter';
 import { createStore, type Store } from './store';

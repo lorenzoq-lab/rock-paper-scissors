@@ -1,4 +1,4 @@
-# HANDOFF — Jack and Poy (Real-time Wager RPS)
+# HANDOFF — Rock Paper Scissors (Real-time Wager)
 
 > Written 2026-12-09. Read this first, then `context.md` (design), `tasks.md` (plan), `self-learning.md` (decisions and gotchas), `resources.md` (file index).
 
@@ -6,7 +6,7 @@
 
 ## 1. The goal
 
-Build a **real-time, multiplayer, wager-based Rock Paper Scissors (Jack en Poy)** web app, with fake currency for now and real money later.
+Build a **real-time, multiplayer, wager-based Rock Paper Scissors** web app, with fake currency for now and real money later.
 
 Priorities, in order:
 1. Clean, scalable, **server-authoritative** architecture: clients send intents only, and the server decides every outcome, timer and balance.
@@ -57,7 +57,7 @@ Priorities, in order:
 **Project docs:** `context.md`, `tasks.md`, `self-learning.md`, `resources.md`, `DEPLOY.md`, this file.
 
 **Deployment (the current focus):**
-- `fly.toml`: `app = "jackandpoy"` and `primary_region = "iad"` are **placeholders**. Also `WEB_ORIGIN`. Exactly 1 machine, `rolling` strategy, migrations as `release_command`.
+- `fly.toml`: `app = "rockpaperscissors"` and `primary_region = "iad"` are **placeholders**. Also `WEB_ORIGIN`. Exactly 1 machine, `rolling` strategy, migrations as `release_command`.
 - `Dockerfile`, `.dockerignore`, `.env.example`
 - `.github/workflows/ci.yml`, `deploy-fly.yml` (manual), `load-test.yml` (manual)
 - `apps/server/src/config.ts`, `apps/server/src/db/client.ts` (Postgres/PGlite, CA-cert TLS), `apps/server/src/migrate.ts`
@@ -95,8 +95,15 @@ There's no git history, so this is reconstructed from the docs and file timestam
   - Added "Play as dev_p1/p2/p3" buttons (`apps/web/src/dev/`), lazy-loaded behind `import.meta.env.DEV`.
   - CI fails if anything dev-only ends up in `apps/web/dist`.
   - Updated `gateway.test.ts`.
-- **2026-12-07:** `resources.md` now links the Jack and Poy Architecture Guide artifact.
+- **2026-12-07:** `resources.md` now links the Rock Paper Scissors Architecture Guide artifact.
 - **2026-12-09:** added this `HANDOFF.md`. No code changes.
+- **2026-12-09, rename:** the project's name changed from "Jack and Poy" to **Rock Paper Scissors** everywhere:
+  - the UI title, docs, root package `rockpaperscissors`, Docker image and Fly app placeholder;
+  - the package scope `@jnp/*` → `@rps/*`;
+  - the env vars `JNP_*` → `RPS_*`;
+  - the session cookie `jnp_session` → `rps_session` (existing local sessions are logged out once);
+  - the metric names `jnp_*` → `rps_*`, the local/CI Postgres user and database `jnp` → `rps`, and the CSS animations.
+  - The Architecture Guide artifact linked in `resources.md` was not changed and still says "Jack and Poy".
 
 ---
 

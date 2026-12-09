@@ -1,5 +1,5 @@
 /** React view of the avatar skin registry (see avatar-shapes.ts). */
-import { AVATARS, type Avatar } from '@jnp/shared';
+import { AVATARS, type Avatar } from '@rps/shared';
 import { createElement } from 'react';
 import { AVATAR_SKINS } from './avatar-shapes';
 
