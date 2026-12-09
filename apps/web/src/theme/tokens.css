@@ -1,0 +1,43 @@
+/*
+ * Design tokens — the ONLY place colors, spacing and type are defined.
+ * A visual overhaul starts here; components reference these variables only.
+ */
+:root {
+  --color-bg: #0f1115;
+  --color-surface: #1a1d24;
+  --color-text: #e8eaf0;
+  --color-text-muted: #9aa0ad;
+  --color-accent: #5b8cff;
+  --color-success: #3ecf8e;
+  --color-danger: #ff5b6b;
+  --color-border: #2c313c;
+  --color-on-accent: #ffffff;
+  --color-avatar: #f2c94c;
+
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.5rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+
+  --radius: 8px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-md);
+}

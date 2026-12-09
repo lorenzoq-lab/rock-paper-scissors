@@ -1,0 +1,17 @@
+{
+  "name": "@jnp/client-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Framework-agnostic client: connection, stores, view-models, intents, cues. No UI.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@jnp/shared": "workspace:*"
+  }
+}

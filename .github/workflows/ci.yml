@@ -1,0 +1,128 @@
+name: CI
+
+on:
+  push:
+    branches: [main, lorenzo-dev]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: jnp
+          POSTGRES_PASSWORD: jnp_ci_password
+          POSTGRES_DB: jnp
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U jnp -d jnp"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 20
+
+    env:
+      DATABASE_URL: postgres://jnp:jnp_ci_password@localhost:5432/jnp
+      # Server tests run against real Postgres here (row locks → real concurrency tests).
+      TEST_DATABASE_URL: postgres://jnp:jnp_ci_password@localhost:5432/jnp
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Apply migrations to a fresh database
+        run: pnpm db:migrate
+
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm format:check
+      - run: pnpm test
+      - run: pnpm build
+      - name: Production web bundle contains no dev-only accounts
+        run: |
+          if grep -rqE "dev-only-local-password|dev_p1|DevAccounts|dev-accounts" apps/web/dist; then
+            echo "Dev-only code leaked into the production bundle"; exit 1
+          fi
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Browser end-to-end tests
+        run: pnpm e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-traces
+          path: test-results/
+          retention-days: 7
+
+      - name: Migrations are in sync with the schema
+        run: |
+          pnpm db:generate
+          if [ -n "$(git status --porcelain -- apps/server/drizzle)" ]; then
+            git status --porcelain -- apps/server/drizzle
+            echo "Schema changed without a migration. Run: pnpm db:generate"
+            exit 1
+          fi
+
+      # The real production bundle against real Postgres: migrate, serve the web app, play
+      # 50 matches, check metrics auth, then SIGTERM and require a clean graceful exit.
+      - name: Production smoke test
+        env:
+          NODE_ENV: production
+          PORT: '3400'
+          WEB_ORIGIN: http://localhost:3400
+          METRICS_TOKEN: ci-metrics-token-0123456789
+          AUTH_RATE_LIMIT_PER_MIN: '100000'
+          SHUTDOWN_GRACE_MS: '60000'
+          LOG_LEVEL: info
+        run: |
+          pnpm --filter @jnp/server migrate:prod
+          node apps/server/dist/index.js > server.log 2>&1 &
+          SERVER_PID=$!
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3400/api/ready && break; sleep 1; done
+          curl -sf http://127.0.0.1:3400/ | grep -q '<title>Jack and Poy</title>'
+          curl -sf http://127.0.0.1:3400/lobby/abcd2345 | grep -q '<title>Jack and Poy</title>'
+          curl -sI http://127.0.0.1:3400/ | grep -qi 'content-security-policy'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3400/api/metrics)" = "401"
+          pnpm --filter @jnp/server loadtest -- --base http://127.0.0.1:3400 --origin http://localhost:3400 \
+            --players 100 --think-max 800 --metrics-token "$METRICS_TOKEN"
+          kill -TERM "$SERVER_PID"
+          wait "$SERVER_PID"
+          grep -q '"msg":"draining"' server.log
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: production-smoke-server-log
+          path: server.log
+          retention-days: 7
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the production image
+        run: docker build -t jackandpoy:ci .
+      - name: Image starts and serves the app (PGlite, dev mode — no DB needed)
+        run: |
+          docker run -d --name jnp -p 3000:3000 -e NODE_ENV=development -e DATABASE_URL=pglite:memory \
+            -e SERVE_WEB=true -e WEB_ORIGIN=http://localhost:3000 jackandpoy:ci
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3000/api/ready && break; sleep 1; done
+          curl -sf http://127.0.0.1:3000/ | grep -q '<title>Jack and Poy</title>'
+          docker stop -t 30 jnp
+          docker logs jnp | tail -5

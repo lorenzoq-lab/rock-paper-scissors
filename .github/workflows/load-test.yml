@@ -1,0 +1,69 @@
+name: Load test
+
+# Run by hand (Actions tab → Load test → Run workflow). Production bundle + real Postgres.
+on:
+  workflow_dispatch:
+    inputs:
+      players:
+        description: Number of players (2 per match)
+        default: '1000'
+      think_max_ms:
+        description: Max think time per pick (ms)
+        default: '3000'
+
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: jnp
+          POSTGRES_PASSWORD: jnp_ci_password
+          POSTGRES_DB: jnp
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U jnp -d jnp"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgres://jnp:jnp_ci_password@localhost:5432/jnp
+      NODE_ENV: production
+      PORT: '3400'
+      WEB_ORIGIN: http://localhost:3400
+      METRICS_TOKEN: ci-metrics-token-0123456789
+      AUTH_RATE_LIMIT_PER_MIN: '1000000'
+      LOG_LEVEL: warn
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter @jnp/server migrate:prod
+      - name: Run
+        run: |
+          node apps/server/dist/index.js > server.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:3400/api/ready && break; sleep 1; done
+          pnpm --silent --filter @jnp/server loadtest -- --base http://127.0.0.1:3400 \
+            --origin http://localhost:3400 --players "${{ inputs.players }}" \
+            --think-max "${{ inputs.think_max_ms }}" --metrics-token "$METRICS_TOKEN" --json \
+            | tee result.json
+          {
+            echo '## Load test result'
+            echo '```json'
+            cat result.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: load-test
+          path: |
+            result.json
+            server.log

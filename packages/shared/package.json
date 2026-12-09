@@ -1,0 +1,17 @@
+{
+  "name": "@jnp/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Constants, protocol schemas and error codes shared by client and server.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

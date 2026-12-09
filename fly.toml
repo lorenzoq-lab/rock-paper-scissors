@@ -1,0 +1,57 @@
+# Fly.io config for Jack and Poy. See DEPLOY.md → "Fly.io".
+#
+# ⚠ Exactly ONE machine. Queues, lobbies and live matches live in memory, and a booting
+#   machine voids/settles every match the database still marks as active. Never scale above
+#   1 and never use a blue-green / canary deploy (they run two machines at once).
+
+app = "jackandpoy"        # must be globally unique on Fly — change it (and WEB_ORIGIN below)
+primary_region = "iad"     # put it in the same region as your Postgres; `fly platform regions`
+
+[build]
+  dockerfile = "Dockerfile"
+
+[deploy]
+  # Runs in a temporary machine before each release (needs the DATABASE_URL secret).
+  release_command = "node dist/migrate.js"
+  # One machine, updated in place: stop it (graceful drain) → start the new version →
+  # wait for /api/ready. Never "bluegreen"/"canary" (two machines at once).
+  strategy = "rolling"
+  max_unavailable = 1
+
+[env]
+  NODE_ENV = "production"
+  HOST = "0.0.0.0"
+  PORT = "3000"
+  WEB_ORIGIN = "https://jackandpoy.fly.dev"   # must match the public URL exactly
+  TRUST_PROXY = "true"                        # Fly's edge proxy sets X-Forwarded-For
+  SHUTDOWN_GRACE_MS = "120000"
+  LOG_LEVEL = "info"
+
+# Deploys send SIGTERM, then wait up to kill_timeout for the graceful drain
+# (live matches finish, up to SHUTDOWN_GRACE_MS) before force-stopping.
+kill_signal = "SIGTERM"
+kill_timeout = "150s"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  # Always on: stopping the machine would end every live match and lobby.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "connections"   # WebSockets are long-lived connections
+    soft_limit = 1500
+    hard_limit = 2000      # load-tested to 1,000 sockets on one process
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/ready"    # 503 while booting, draining, or if the DB is unreachable
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "30s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

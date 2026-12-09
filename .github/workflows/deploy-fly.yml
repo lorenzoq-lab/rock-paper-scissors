@@ -1,0 +1,29 @@
+name: Deploy to Fly.io
+
+# Manual only (Actions tab → Deploy to Fly.io → Run workflow), from a commit where CI is green.
+# Needs a repository secret FLY_API_TOKEN (`fly tokens create deploy`).
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-fly
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: superfly/flyctl-actions/setup-flyctl@master
+      # Builds the Dockerfile on Fly's remote builder, runs `node dist/migrate.js`
+      # (release_command), then replaces the single machine with a graceful drain.
+      - run: flyctl deploy --remote-only
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+      - name: Smoke check
+        run: |
+          APP=$(grep -E '^app\s*=' fly.toml | sed -E 's/.*"(.*)".*/\1/')
+          for i in $(seq 1 30); do curl -sf "https://$APP.fly.dev/api/ready" && exit 0; sleep 5; done
+          echo "App did not become ready" && exit 1

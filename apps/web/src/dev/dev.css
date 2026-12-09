@@ -1,0 +1,24 @@
+/* Dev-only quick accounts. Loaded only by DevAccounts (dev builds). */
+.dev-accounts {
+  border: 1px dashed var(--color-avatar);
+  margin-bottom: var(--space-3);
+  gap: var(--space-2);
+}
+.dev-accounts__title,
+.dev-accounts__tip {
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+.dev-accounts__tip a {
+  color: var(--color-accent);
+}
+.dev-accounts__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.dev-accounts__buttons .button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
